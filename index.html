@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Cedro | Contas a Pagar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>📑 Contas a Pagar</h2>
+
+  <div style="display: flex; 
+            gap: 6px; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            align-items: center;">
+    <select id="empresa">
+      <option value="Cedro Armazéns">Cedro Armazéns</option>
+      <option value="Cedro Ind.">Cedro Ind.</option>
+      <option value="Monte Líbano">Monte Líbano</option>
+      <option value="Tannouri">Tannouri</option>
+    </select>
+    <input type="text" id="descricao" placeholder="Descrição" />
+    <input type="date" id="vencimento" />
+    <input type="text" id="valor" placeholder="Valor (R$)" step="0.01" min="-999999" inputmode="decimal" oninput="mascaraMoeda(this)" />
+    <button onclick="adicionar()">Adicionar</button>
+    <!--<button onclick="marcarOk()">Pago</button>
+    <button onclick="remover()">Remover</button>-->
+  
+  </div>
+  
+
+
+  <h3>Filtro</h3>
+  <label>Empresa:</label>
+<select id="filtroEmpresa">
+  <option value="">Todas</option>
+  <option value="Cedro Armazéns">Cedro Armazéns</option>
+  <option value="Cedro Ind.">Cedro Ind.</option>
+  <option value="Monte Líbano">Monte Líbano</option>
+  <option value="Tannouri">Tannouri</option>
+</select>
+  <label>Vencimento:</label>
+  <input type="date" id="filtroData">
+  <label>até:</label>
+  <input type="date" id="filtroData2">
+
+  <label>Situação:</label>
+  <select id="situacao">
+    <option value="pendente">Pendente</option>
+    <option value="pago">Pago</option>
+  </select>
+
+  <button onclick="aplicarFiltros()">Filtrar</button>
+  <button onclick="limparFiltros()">Limpar</button>
+  
+
+  <table>
+    <thead>
+      <tr>
+        <th>Data Cadastro</th>
+        <th>Empresa</th>
+        <th>Descrição</th>
+        <th>Vencimento</th>
+        <th>Valor (R$)</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="lista"></tbody>
+  </table>
+  <p id="totalContas"><strong>Total:</strong> R$ 0,00</p>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

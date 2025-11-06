@@ -1,0 +1,83 @@
+:root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --hover: #21262d;
+    --ok: #238636;
+    --ok-text: #a7f3d0;
+    --text: #cbd1d9;
+    --accent: #58a6ff;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    width: 100%;
+    max-width: 1080px;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.5);
+  }
+  h2 {
+    margin: 0 0 15px;
+    color: var(--accent);
+    text-align: center;
+  }
+  input, select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    background: #444446;
+    color: var(--text);
+    outline: none;
+    
+  }
+  ::placeholder {
+  color: #aeb2b5; /* cor que quiser */
+  opacity: 1; /* garante que a cor apareça com intensidade total */
+  input:focus, select:focus {
+    border-color: var(--accent);}
+  }
+  button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.1s;
+  }
+  button:hover { background: #3482d6; }
+  button:active { transform: scale(0.96); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid #30363d;
+    text-align: left;
+  }
+  tr:hover {
+    background: #2b3139;
+  }
+  tr.selected {
+    background: rgba(88,166,255,0.25);
+  }
+  .ok {
+    background: var(--ok);
+    color: var(--ok-text);
+    text-decoration: line-through;
+  }
+  tr.ok:hover {
+  background: #379d4a; /* tom de verde diferente no hover */
+  cursor: pointer;
+  }
+
